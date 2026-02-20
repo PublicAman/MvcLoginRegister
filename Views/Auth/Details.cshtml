@@ -1,0 +1,86 @@
+﻿@model MvcLoginRegister.Dtos.RegisterDto
+
+@{
+    ViewData["Title"] = "User Details";
+}
+
+@if (Model == null)
+{
+    <div class="container mt-5">
+        <div class="alert alert-danger text-center">
+            <h4>User data not found.</h4>
+            <a asp-action="List" class="btn btn-secondary mt-3">Back to List</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container mt-5">
+        <div class="card shadow-lg border-0 rounded-4">
+
+            <!-- Header -->
+            <div class="card-header bg-primary text-white rounded-top-4">
+                <h4 class="mb-0">User Details</h4>
+            </div>
+
+            <!-- Body -->
+            <div class="card-body">
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="fw-bold">Full Name</label>
+                        <div class="form-control bg-light">@Model.UFullName</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="fw-bold">Email</label>
+                        <div class="form-control bg-light">@Model.Email</div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="fw-bold">Phone Number</label>
+                        <div class="form-control bg-light">@Model.PhoneNumber</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="fw-bold">City</label>
+                        <div class="form-control bg-light">@Model.City</div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="fw-bold">Age</label>
+                        <div class="form-control bg-light">@Model.Age</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="fw-bold">Role</label>
+                        <div class="form-control bg-light">@Model.Roles</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="card-footer bg-white d-flex justify-content-between rounded-bottom-4">
+                <a asp-action="List" class="btn btn-secondary">
+                    Back to List
+                </a>
+
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                        Delete
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}

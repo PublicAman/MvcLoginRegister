@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MvcLoginRegister", "MvcLoginRegister.csproj", "{4E68FE2D-517D-4919-A574-0F7E2C3EAB17}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4E68FE2D-517D-4919-A574-0F7E2C3EAB17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E68FE2D-517D-4919-A574-0F7E2C3EAB17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E68FE2D-517D-4919-A574-0F7E2C3EAB17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E68FE2D-517D-4919-A574-0F7E2C3EAB17}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {382165B1-C77B-40AF-BF87-17F58F6ABEA2}
+	EndGlobalSection
+EndGlobal

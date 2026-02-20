@@ -1,0 +1,69 @@
+﻿@model MvcLoginRegister.Dtos.RegisterDto
+
+@{
+    ViewData["Title"] = "Delete User";
+}
+
+@if (Model == null)
+{
+    <div class="container mt-5">
+        <div class="alert alert-danger text-center">
+            <h4>User not found.</h4>
+            <a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container mt-5">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-danger text-white rounded-top-4">
+                <h4 class="mb-0">
+                    Delete Confirmation
+                </h4>
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-warning">
+                    <strong>Warning!</strong>
+                    Aap is user ko permanently delete karne ja rahe hain.
+                    Ye action irreversible hai.
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-3">Full Name</dt>
+                    <dd class="col-sm-9">@Model.UFullName</dd>
+
+                    <dt class="col-sm-3">Email</dt>
+                    <dd class="col-sm-9">@Model.Email</dd>
+
+                    <dt class="col-sm-3">Phone</dt>
+                    <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+                    <dt class="col-sm-3">City</dt>
+                    <dd class="col-sm-9">@Model.City</dd>
+
+                    <dt class="col-sm-3">Role</dt>
+                    <dd class="col-sm-9">@Model.Roles</dd>
+                </dl>
+
+                <form asp-action="DeleteConfirmed" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a asp-action="List" class="btn btn-secondary me-2">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-danger">
+                            Delete Permanently
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+}

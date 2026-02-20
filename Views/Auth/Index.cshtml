@@ -1,0 +1,134 @@
+﻿@model IEnumerable<MvcLoginRegister.Dtos.RegisterDto>
+
+@{
+    ViewData["Title"] = "User List";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #4e73df, #1cc88a);
+        min-height: 100vh;
+    }
+
+    .list-wrapper {
+        padding: 40px 0;
+    }
+
+    .list-card {
+        background: rgba(255,255,255,0.95);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .table thead {
+        background-color: #343a40;
+        color: white;
+    }
+
+    .table {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .btn-action {
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 13px;
+    }
+
+    .page-title {
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .search-box {
+        max-width: 250px;
+    }
+</style>
+
+<div class="container list-wrapper">
+
+    <!-- ✅ SUCCESS MESSAGE -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success text-center">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="list-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="page-title">User Management</h3>
+            <a asp-action="Create" class="btn btn-dark">
+                + Create New User
+            </a>
+        </div>
+
+        <div class="mb-3">
+            <input type="text" class="form-control search-box" placeholder="Search user..." />
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>City</th>
+                        <th>Age</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th>Manager</th>
+                        <th width="180px">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><strong>@item.UFullName</strong></td>
+                                <td>@item.Email</td>
+                                <td>@item.City</td>
+                                <td>@item.Age</td>
+                                <td>@item.PhoneNumber</td>
+                                <td>
+                                    <span class="badge bg-primary">
+                                        @item.Roles
+                                    </span>
+                                </td>
+                                <td>@item.ManagerId</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-warning btn-action">Edit</a>
+
+                                    <a asp-action="Details" asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-info btn-action">View</a>
+
+                                    <a asp-action="Delete" asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-danger btn-action">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-white bg-danger">
+                                No Users Found
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
